@@ -1,0 +1,58 @@
+{
+  "app": {
+    "name": "PushPull",
+    "tagline": "Instant link, text, and file transfer across your local network."
+  },
+  "connection": {
+    "connected": "Connected",
+    "connecting": "Connecting…",
+    "disconnected": "Offline"
+  },
+  "theme": {
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode"
+  },
+  "lobby": {
+    "title": "Pair your devices in seconds",
+    "subtitle": "No accounts, no installs. Start a room on one device and scan the QR code from your phone.",
+    "createRoom": "Create a room",
+    "orJoin": "or join with a code",
+    "codePlaceholder": "Enter 8-character room code",
+    "joinRoom": "Join room",
+    "nicknameLabel": "Device nickname (optional)",
+    "nicknamePlaceholder": "e.g. My Laptop"
+  },
+  "room": {
+    "code": "Room code",
+    "copyCode": "Copy code",
+    "copyLink": "Copy invite link",
+    "copied": "Copied!",
+    "leave": "Leave room",
+    "scanHint": "Scan with your phone camera to join instantly",
+    "lanHint": "Using local network address {{url}}",
+    "devicesTitle": "Connected devices ({{count}})",
+    "you": "You",
+    "editNickname": "Edit nickname",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "transfer": {
+    "textPlaceholder": "Paste a link or type a message… (Ctrl+V anywhere to send text or screenshots)",
+    "send": "Send",
+    "dropTitle": "Drop files here or click to browse",
+    "dropSubtitle": "Up to {{maxMb}} MB per file · Auto-deleted when room closes",
+    "uploading": "Uploading {{name}} ({{percent}}%)",
+    "feedTitle": "Transfer feed",
+    "emptyFeed": "Nothing shared yet. Send a link, note, or file from any connected device.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "open": "Open",
+    "download": "Download",
+    "pasteHint": "Tip: Press Ctrl+V anywhere to paste text or images"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "fileTooLarge": "File exceeds the {{maxMb}} MB limit.",
+    "uploadFailed": "File upload failed."
+  }
+}
