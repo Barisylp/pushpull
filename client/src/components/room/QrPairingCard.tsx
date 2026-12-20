@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, Copy, Link2, QrCode } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { useTranslation } from 'react-i18next';
+import { copyToClipboard } from '../../utils/clipboard';
 
 interface QrPairingCardProps {
   roomCode: string;
@@ -27,12 +28,10 @@ export function QrPairingCard({
   const inviteUrl = `${pairingBaseUrl}/?room=${encodeURIComponent(roomCode)}`;
 
   const handleCopy = async (value: string, target: 'code' | 'link') => {
-    try {
-      await navigator.clipboard.writeText(value);
+    const ok = await copyToClipboard(value);
+    if (ok) {
       setCopiedTarget(target);
       window.setTimeout(() => setCopiedTarget(null), 1800);
-    } catch {
-      // Clipboard API may be unavailable on non-HTTPS origins; ignore gracefully.
     }
   };
 

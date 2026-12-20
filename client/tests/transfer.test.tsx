@@ -5,6 +5,7 @@ import '../src/i18n';
 import { FeedItem } from '../src/components/transfer/FeedItem';
 import { FileDropzone } from '../src/components/transfer/FileDropzone';
 import { TextComposer } from '../src/components/transfer/TextComposer';
+import { copyToClipboard } from '../src/utils/clipboard';
 
 describe('Transfer UI components', () => {
   it('submits text from TextComposer and clears the input on success', async () => {
@@ -107,5 +108,18 @@ describe('Transfer UI components', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(
       'File exceeds the 100 MB limit.',
     );
+  });
+
+  it('falls back to document.execCommand when Clipboard API is unavailable on HTTP LAN', async () => {
+    const originalExecCommand = document.execCommand;
+    document.execCommand = vi.fn().mockReturnValue(true);
+
+    try {
+      const ok = await copyToClipboard('hello from phone');
+      expect(ok).toBe(true);
+      expect(document.execCommand).toHaveBeenCalledWith('copy');
+    } finally {
+      document.execCommand = originalExecCommand;
+    }
   });
 });

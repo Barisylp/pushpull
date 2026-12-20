@@ -10,6 +10,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import type { TransferItem } from '@pushpull/shared';
 import { buildAuthorizedDownloadUrl } from '../../services/fileApi';
+import { copyToClipboard } from '../../utils/clipboard';
 import { formatBytes, formatTime } from '../../utils/format';
 import { isSafeHttpUrl } from '../../utils/url';
 
@@ -29,12 +30,10 @@ export function FeedItem({
   const isMe = item.senderId === currentDeviceId;
 
   const handleCopyText = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
+    const ok = await copyToClipboard(text);
+    if (ok) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Ignore if clipboard API is restricted.
     }
   };
 
