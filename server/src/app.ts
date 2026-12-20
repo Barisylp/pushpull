@@ -3,16 +3,25 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import { Server as SocketIOServer } from 'socket.io';
-import type { ClientToServerEvents, ServerToClientEvents } from '@pushpull/shared';
+import {
+  MAX_FILE_SIZE_BYTES,
+  type ClientToServerEvents,
+  type ServerToClientEvents,
+} from '@pushpull/shared';
 import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { apiRateLimiter } from './middleware/rateLimiter.js';
+import { createFilesRouter } from './routes/files.js';
 import { createHealthRouter } from './routes/health.js';
+import { FileStore } from './services/fileStore.js';
 import { RoomManager } from './services/roomManager.js';
 import { registerSocketHandlers } from './socket/index.js';
 
 export interface CreateAppOptions {
   enableRateLimit?: boolean;
+  uploadDir?: string;
+  fileTtlMs?: number;
+  maxFileSizeBytes?: number;
 }
 
 function buildCorsOrigin(): cors.CorsOptions['origin'] {
@@ -61,8 +70,30 @@ export function createApp(options: CreateAppOptions = {}) {
 
   registerSocketHandlers(io, roomManager);
 
+  const fileStore = new FileStore(
+    options.uploadDir ?? env.UPLOAD_DIR,
+    options.fileTtlMs ?? env.FILE_TTL_MS,
+    (roomCode, fileId) => {
+      roomManager.removeItem(roomCode, fileId);
+      io.to(roomCode).emit('transfer:expired', { itemId: fileId });
+    },
+  );
+
+  roomManager.onRoomEmpty((roomCode) => {
+    void fileStore.deleteRoomFiles(roomCode);
+  });
+
   app.use('/api', createHealthRouter());
+  app.use(
+    '/api',
+    createFilesRouter(
+      roomManager,
+      fileStore,
+      io,
+      options.maxFileSizeBytes ?? MAX_FILE_SIZE_BYTES,
+    ),
+  );
   app.use(errorHandler);
 
-  return { app, httpServer, io, roomManager };
+  return { app, httpServer, io, roomManager, fileStore };
 }
