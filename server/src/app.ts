@@ -1,4 +1,6 @@
+import fs from 'node:fs';
 import http from 'node:http';
+import path from 'node:path';
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
@@ -22,6 +24,7 @@ export interface CreateAppOptions {
   uploadDir?: string;
   fileTtlMs?: number;
   maxFileSizeBytes?: number;
+  clientDistDir?: string | null;
 }
 
 function buildCorsOrigin(): cors.CorsOptions['origin'] {
@@ -46,6 +49,7 @@ export function createApp(options: CreateAppOptions = {}) {
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
+      contentSecurityPolicy: false,
     }),
   );
   app.use(cors({ origin: corsOrigin }));
@@ -93,6 +97,19 @@ export function createApp(options: CreateAppOptions = {}) {
       options.maxFileSizeBytes ?? MAX_FILE_SIZE_BYTES,
     ),
   );
+
+  const clientDistDir = options.clientDistDir ?? env.CLIENT_DIST_DIR;
+  if (clientDistDir && fs.existsSync(clientDistDir)) {
+    app.use(express.static(clientDistDir));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api') || req.path.startsWith('/socket.io')) {
+        next();
+        return;
+      }
+      res.sendFile(path.join(clientDistDir, 'index.html'));
+    });
+  }
+
   app.use(errorHandler);
 
   return { app, httpServer, io, roomManager, fileStore };

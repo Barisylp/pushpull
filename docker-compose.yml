@@ -1,0 +1,17 @@
+services:
+  pushpull:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pushpull
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      # Set this to your host machine's LAN URL so QR codes work from phones on the same Wi-Fi.
+      # Example: PUBLIC_URL=http://192.168.1.105:3000
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      FILE_TTL_MS: ${FILE_TTL_MS:-900000}
+    restart: unless-stopped

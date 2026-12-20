@@ -24,6 +24,11 @@ const envSchema = z.object({
       v && v.length > 0 ? path.resolve(v) : path.join(os.tmpdir(), 'pushpull-uploads'),
     ),
   FILE_TTL_MS: z.coerce.number().int().min(60_000).default(DEFAULT_FILE_TTL_MS),
+  CLIENT_DIST_DIR: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => (v && v.length > 0 ? path.resolve(v) : null)),
 });
 
 export const env = envSchema.parse(process.env);
