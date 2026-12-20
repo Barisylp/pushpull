@@ -1,0 +1,25 @@
+{
+  "name": "pushpull",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Instant local-network link, text, and file transfer between devices",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "npm run build --workspace=@pushpull/shared && concurrently -n server,client -c cyan,magenta \"npm run dev --workspace=@pushpull/server\" \"npm run dev --workspace=@pushpull/client\"",
+    "build": "npm run build --workspace=@pushpull/shared && npm run build --workspace=@pushpull/server && npm run build --workspace=@pushpull/client",
+    "test": "npm run build --workspace=@pushpull/shared && npm run test --workspaces --if-present",
+    "typecheck": "npm run build --workspace=@pushpull/shared && npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.2"
+  }
+}
