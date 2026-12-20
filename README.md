@@ -10,17 +10,6 @@
 
 ---
 
-## Preview
-
-<!-- Replace these placeholders with actual screenshots or an animated GIF in docs/assets/ -->
-| Desktop (Dark Mode) | Mobile Pairing & Feed |
-| :---: | :---: |
-| ![Desktop Screenshot Placeholder](docs/assets/desktop-preview.png) | ![Mobile Screenshot Placeholder](docs/assets/mobile-preview.png) |
-
-> *Tip: Record a short GIF showing QR pairing + drag-and-drop / `Ctrl+V` transfer and save it as `docs/assets/demo.gif`.*
-
----
-
 ## Features
 
 - **QR Code Room Pairing** — Generate a cryptographically random 8-character room code and scan the QR code from your phone to join instantly.
@@ -80,7 +69,7 @@ flowchart LR
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/pushpull.git
+git clone https://github.com/Barisylp/pushpull.git
 cd pushpull
 
 # 2. Install workspace dependencies
